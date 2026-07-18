@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message for Julie</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            /* Replace the URL below with your actual hosted picture link */
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                        url(https://imgur.com/a/YDosGtm) no-repeat center center/cover;
+        }
+
+        /* Falling Flowers Layer */
+        .flower-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .flower {
+            position: absolute;
+            display: block;
+            font-size: 24px;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0.3;
+            }
+        }
+
+        /* Glassmorphism Card Interface */
+        .love-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            color: #ffffff;
+            z-index: 2;
+            max-width: 450px;
+            width: 90%;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        .sender-receiver {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #ffb3c1;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            line-height: 1.4;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            height: 50px;
+            align-items: center;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #yesBtn:hover {
+            background-color: #ff758f;
+            transform: scale(1.1);
+        }
+
+        #noBtn {
+            background-color: #f8f9fa;
+            color: #333;
+            position: absolute;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="flower-container" id="flowerContainer"></div>
+
+    <div class="love-card">
+        <div class="sender-receiver">FROM BENSON MBURU 🤍 TO JULIE WANJIRU</div>
+        <h1 id="question">Hey Julie, I have a quick question for you... <br><br>Do you love me? 🥰</h1>
+        
+        <div class="btn-container">
+            <button id="yesBtn" onclick="accepted()">Yes!</button>
+            <button id="noBtn" onmouseover="moveNoButton()">No</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. Live Floating Flowers Generator
+        const flowerContainer = document.getElementById('flowerContainer');
+        const flowers = ['🌸', '🌹', '🌺', '🌷'];
+
+        function createFlower() {
+            const flower = document.createElement('span');
+            flower.classList.add('flower');
+            flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+            flower.style.left = Math.random() * 100 + 'vw';
+            flower.style.animationDuration = Math.random() * 3 + 3 + 's'; // 3-6 seconds
+            flower.style.fontSize = Math.random() * 15 + 15 + 'px';
+            
+            flowerContainer.appendChild(flower);
+
+            // Remove flower after animation finishes
+            setTimeout(() => {
+                flower.remove();
+            }, 6000);
+        }
+        setInterval(createFlower, 300);
+
+        // 2. The Smart "No" Button Trick (Runs away when she hovers over it)
+        const noBtn = document.getElementById('noBtn');
+        function moveNoButton() {
+            // Generates a random position within the container coordinates boundary
+            const x = Math.random() * 150 - 75; // limit how far it jumps horizontally
+            const y = Math.random() * 100 - 50; // limit how far it jumps vertically
+            noBtn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        // 3. Acceptance action
+        function accepted() {
+            document.getElementById('question').innerHTML = "Yayy! I love you too, Julie! ❤️<br><br>You just made my entire day.";
+            noBtn.style.display = 'none';
+            document.getElementById('yesBtn').style.display = 'none';
+            
+            // Speed up flower generation for a celebration effect
+            setInterval(createFlower, 50);
+        }
+    </script>
+</body>
+</html>
